@@ -226,3 +226,4 @@ npm run format:check
 npm test
 npm run test:coverage
 ```
+Submission prepared for Week 1.
