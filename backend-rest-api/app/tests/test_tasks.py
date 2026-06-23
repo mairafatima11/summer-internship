@@ -255,7 +255,6 @@ def test_delete_task():
     response = client.delete(f"/tasks/{task_id}")
     assert response.status_code == 204
 
-    # Verify task is deleted
     get_response = client.get(f"/tasks/{task_id}")
     assert get_response.status_code == 404
 

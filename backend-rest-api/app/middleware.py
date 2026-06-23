@@ -12,7 +12,6 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         start_time = time.time()
 
-        # Log request details
         logger.info(
             f"Incoming request: {request.method} {request.url.path}",
             extra={
@@ -22,13 +21,10 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             },
         )
 
-        # Process request
         response = await call_next(request)
 
-        # Calculate processing time
         process_time = time.time() - start_time
 
-        # Log response with timing
         logger.info(
             f"Request completed: {request.method} {request.url.path} - "
             f"Status: {response.status_code} - Duration: {process_time:.3f}s",
@@ -40,6 +36,5 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             },
         )
 
-        # Add processing time header
         response.headers["X-Process-Time"] = str(process_time)
         return response

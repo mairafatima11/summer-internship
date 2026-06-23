@@ -145,8 +145,6 @@ def test_get_user_tasks():
         json={"name": "John Doe", "email": "john@example.com"},
     )
     user_id = user_response.json()["id"]
-
-    # Create tasks for user
     client.post(
         "/tasks",
         json={"title": "Task 1", "user_id": user_id},

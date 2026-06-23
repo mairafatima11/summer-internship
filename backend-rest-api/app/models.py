@@ -13,7 +13,6 @@ class User(Base):
     email = Column(String, unique=True, nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    # Relationship to tasks
     tasks = relationship("Task", back_populates="user", cascade="all, delete-orphan")
 
     def __repr__(self):
@@ -30,7 +29,6 @@ class Task(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    # Relationship to user
     user = relationship("User", back_populates="tasks")
 
     def __repr__(self):

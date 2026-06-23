@@ -43,7 +43,6 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 @router.get("/{user_id}/tasks", response_model=list[schemas.Task])
 def get_user_tasks(user_id: int, db: Session = Depends(get_db)):
     """Get all tasks for a specific user"""
-    # Verify user exists
     user = UserCRUD.get_user(db, user_id)
     if not user:
         raise HTTPException(

@@ -15,7 +15,6 @@ depends_on = None
 
 
 def upgrade() -> None:
-    # Create users table
     op.create_table(
         "users",
         sa.Column("id", sa.Integer(), nullable=False),
@@ -29,7 +28,6 @@ def upgrade() -> None:
     op.create_index(op.f("ix_users_id"), "users", ["id"], unique=False)
     op.create_index(op.f("ix_users_name"), "users", ["name"], unique=False)
 
-    # Create tasks table
     op.create_table(
         "tasks",
         sa.Column("id", sa.Integer(), nullable=False),
@@ -48,14 +46,12 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    # Drop tasks table
     op.drop_index(op.f("ix_tasks_user_id"), table_name="tasks")
     op.drop_index(op.f("ix_tasks_title"), table_name="tasks")
     op.drop_index(op.f("ix_tasks_id"), table_name="tasks")
     op.drop_index(op.f("ix_tasks_completed"), table_name="tasks")
     op.drop_table("tasks")
 
-    # Drop users table
     op.drop_index(op.f("ix_users_name"), table_name="users")
     op.drop_index(op.f("ix_users_id"), table_name="users")
     op.drop_index(op.f("ix_users_email"), table_name="users")

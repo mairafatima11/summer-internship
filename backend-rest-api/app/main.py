@@ -6,16 +6,13 @@ from app.database import Base, engine
 from app.middleware import RequestLoggingMiddleware
 from app.routes import users, tasks
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 
-# Create tables
 Base.metadata.create_all(bind=engine)
 
-# Create FastAPI app
 app = FastAPI(
     title="Task Management API",
     description="A REST API for managing users and tasks",
@@ -25,11 +22,8 @@ app = FastAPI(
     openapi_url="/openapi.json",
 )
 
-# Add middleware
 app.add_middleware(RequestLoggingMiddleware)
 
-
-# Include routers
 app.include_router(users.router)
 app.include_router(tasks.router)
 

@@ -11,7 +11,6 @@ router = APIRouter(prefix="/tasks", tags=["tasks"])
 @router.post("", response_model=schemas.Task, status_code=status.HTTP_201_CREATED)
 def create_task(task: schemas.TaskCreate, db: Session = Depends(get_db)):
     """Create a new task"""
-    # Verify user exists
     user = UserCRUD.get_user(db, task.user_id)
     if not user:
         raise HTTPException(
